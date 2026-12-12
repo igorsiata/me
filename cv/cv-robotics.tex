@@ -1,0 +1,108 @@
+% =====================================================================
+%  CV - Igor Siata - wersja ROBOTYKA
+%  Kompilacja:  cd cv && latexmk -pdf cv-robotics.tex
+%  Wszystkie CV naraz:  latexmk -pdf     (kompiluje każdy .tex w folderze)
+%  \todo{...} = brakująca informacja (czerwona w PDF) - usuń przed wysłaniem
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage{cv-style}
+
+\begin{document}
+
+\cvheader{Igor Siata}{%
+  \href{mailto:igor.siata33@gmail.com}{igor.siata33@gmail.com} \textbullet\
+  \cvphone%
+  \link{https://www.linkedin.com/in/igor-siata-7b2282359/}{linkedin.com/in/igor-siata-7b2282359}\\
+  \link{https://github.com/igorsiata}{github.com/igorsiata} \textbullet\
+  \link{https://igorsiata.github.io/me/}{igorsiata.github.io/me}}
+
+% ---------- Podsumowanie ----------
+M.Sc.\ student in Automatics and Robotics at AGH, focused on robot control. Built robotic systems end-to-end -- from vision and
+motion planning in ROS~2 to policies deployed on real hardware. Hackathon winner, with
+industry experience in hardware verification at Nokia.
+
+% ---------- Osiągnięcia ----------
+\section{Achievements}
+\begin{itemize}
+  \item \textbf{1st place} -- Remote Car Design Competition, Krak\'ow (Apr 2026): Vehicle Assist
+        System Challenge (VASC) -- driver fatigue detection system.
+  \item \textbf{2nd place} -- Simuthon, Krak\'ow (Dec 2025): robotics and automotive control
+        problems solved in MATLAB\slash Simulink.
+\end{itemize}
+
+% ---------- Projekty ----------
+\section{Projects}
+
+\project{UR3 Chess Player -- B.Eng.\ thesis}{ROS 2, MoveIt 2, C++, Python, PyTorch, OpenCV}{2025}
+        {https://github.com/igorsiata/ur3_chess_player}
+\begin{itemize}
+  \item Control system for a \textbf{real UR3 cobot} playing physical chess against a human.
+  \item Vision: homography-based board rectification and a CNN classifying square occupancy
+        (97--100\% test accuracy) to detect the human's moves.
+  \item C++ ROS 2 node planning pick-and-place sequences with MoveIt 2 Task Constructor,
+        including collision-aware trajectories; moves chosen by Stockfish.
+  \item ESP32 firmware for synchronized control of the servo gripper over Wi-Fi.
+\end{itemize}
+
+\project{Reaction Wheel Pendulum -- RL control}{Python, PyTorch, Gymnasium, MATLAB}{2026}{}
+\begin{itemize}
+  \item Team project; responsible for the reinforcement learning part. Policy trained in
+        simulation and \textbf{deployed on the real pendulum}.
+  \item Gymnasium environment with domain randomization and observation noise for
+        sim-to-real transfer.
+\end{itemize}
+
+\project{3-DOF Robotic Arm}{ROS 2, ESP32, C++, Python, CAD, 3D printing}{2025}
+        {https://github.com/igorsiata/Robot_arm}
+\begin{itemize}
+  \item Team project; responsible for the \textbf{mechanical design} (CAD, 3D-printed parts),
+        the \textbf{gripper} and the \textbf{embedded control firmware}.
+  \item ESP32 firmware driving serial bus servos via a TCP server over Wi-Fi; Arduino-based
+        gripper controlled over UDP -- both commanded from ROS 2.
+  \item ROS 2 stack (team): inverse kinematics, gamepad teleoperation, path playback and
+        camera-based tracking of a moving ball.
+\end{itemize}
+
+% ---------- Doświadczenie ----------
+\section{Experience}
+\entry{Nokia}{Jul 2025 -- present}{Working Student, Hardware Verification (FPGA)
+       \textit{(Jul -- Sep 2025: Intern)}}{Krak\'ow}
+\begin{itemize}
+  \item Verification of RAN Layer 1 IP blocks for FPGA in SystemVerilog and UVM
+        (Synopsys VCS, Verdi): tests, scoreboards, functional and code coverage closure.
+  \item Developed C reference models integrated into the testbench via DPI-C.
+\end{itemize}
+
+% ---------- Edukacja ----------
+\section{Education}
+\entry{AGH University of Krakow}{Mar 2026 -- 2027 (expected)}
+      {M.Sc.\ in Automatics and Robotics -- Intelligent Control Systems}{Krak\'ow}
+\vspace{0.4ex}
+\entry{AGH University of Krakow}{Oct 2022 -- Feb 2026}
+      {B.Eng.\ in Automatics and Robotics}{Krak\'ow}
+\begin{itemize}
+  \item Thesis: \textit{UR3 robot control system for human-robot interaction through a chess
+        game} (see Projects).
+\end{itemize}
+
+% ---------- Koło naukowe ----------
+\section{Student Research Group}
+\entry{KN Focus -- Student Research Group}{May 2024 -- Jun 2025}{Member}{AGH}
+\begin{itemize}
+  \item Designed and 3D-printed 2-DOF camera mounts; built a ROS 2 simulation of a 4WS4WD
+        (four-wheel steering and drive) mobile robot.
+\end{itemize}
+
+% ---------- Umiejętności ----------
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \textbf{Robotics \& control:} & ROS 2, MoveIt 2, Gazebo, reinforcement learning, LQR \\
+  \textbf{Programming:}         & Python, C++, C, SystemVerilog, MATLAB/Simulink \\
+  \textbf{ML \& vision:}        & PyTorch, OpenCV, NumPy, Gymnasium \\
+  \textbf{Tools:}               & Linux, Git, Docker, CMake \\
+  \textbf{Hardware:}            & ESP32, Arduino, CAD, 3D printing, FPGA \\
+  \textbf{Languages:}           & Polish (native), English (C1) \\
+\end{tabularx}
+
+\gdpr
+\end{document}

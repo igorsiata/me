@@ -1,0 +1,70 @@
+% Wspólny styl dla cv-robotics.tex i cv-fpga.tex
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cv-style}
+
+% Telefon jest w phone.tex (w .gitignore), więc nie trafia do publicznego repo.
+%   Pełne CV (z telefonem, do wysyłania): latexmk -pdf
+%   Publiczne CV na stronę (bez telefonu):
+%     latexmk -pdf -usepretex='\def\cvpublic{}' -jobname=%A-public cv-robotics.tex cv-fpga.tex
+\newcommand{\cvphone}{\ifdefined\cvpublic\else\IfFileExists{phone.tex}{\input{phone.tex}}{}\fi}
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+\RequirePackage[a4paper,margin=1.6cm,top=1.3cm,bottom=1.3cm]{geometry}
+\RequirePackage{titlesec}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage{tabularx}
+\RequirePackage[hidelinks]{hyperref}
+
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+% Bez dzielenia wyrazów (czytelność + poprawny odczyt przez systemy ATS)
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\definecolor{accent}{HTML}{1F4E79}
+
+% Nagłówki sekcji
+\titleformat{\section}
+  {\large\bfseries\color{accent}\scshape}{}{0pt}{}[\vspace{-0.6ex}\titlerule]
+\titlespacing*{\section}{0pt}{1.4ex}{0.8ex}
+
+% Listy
+\setlist[itemize]{leftmargin=1.4em, itemsep=0pt, parsep=0pt, topsep=0.2ex, label=\textbullet}
+
+% Brakujące dane - widoczne na czerwono w PDF; usuń przed wysłaniem!
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+% Link w kolorze akcentu
+\newcommand{\link}[2]{\href{#1}{\color{accent}#2}}
+
+% \cvheader{Imię Nazwisko}{linia kontaktowa}
+\newcommand{\cvheader}[2]{%
+  \begin{center}
+    {\Huge\bfseries #1}\\[0.6ex]
+    \small #2
+  \end{center}\vspace{-1ex}}
+
+% \entry{Tytuł}{Data}{Podtytuł}{Miejsce}
+\newcommand{\entry}[4]{%
+  \textbf{#1} \hfill #2\\
+  {\small\itshape #3} \hfill {\small #4}\par}
+
+% \project{Nazwa}{Technologie}{Data}{link (może być pusty)}
+\newcommand{\project}[4]{%
+  \textbf{#1} \textbar\ {\small\itshape #2}%
+  \ifx&#4&\else\ \textbar\ {\small\link{#4}{GitHub}}\fi
+  \hfill #3\par}
+
+% Klauzula RODO na dole strony
+\newcommand{\gdpr}{%
+  \vfill
+  {\scriptsize\itshape
+  I hereby consent to the processing of my personal data included in this application
+  for the purposes of the recruitment process, in accordance with Regulation (EU) 2016/679
+  of the European Parliament and of the Council of 27 April 2016 (GDPR).\par}}
+
+\endinput

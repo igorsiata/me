@@ -1,0 +1,98 @@
+% =====================================================================
+%  CV - Igor Siata - wersja FPGA / HARDWARE VERIFICATION
+%  Kompilacja:  cd cv && latexmk -pdf cv-fpga.tex
+%  \todo{...} = brakująca informacja (czerwona w PDF) - usuń przed wysłaniem
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage{cv-style}
+
+\begin{document}
+
+\cvheader{Igor Siata}{%
+  \href{mailto:igor.siata33@gmail.com}{igor.siata33@gmail.com} \textbullet\
+  \cvphone%
+  \link{https://www.linkedin.com/in/igor-siata-7b2282359/}{linkedin.com/in/igor-siata-7b2282359}\\
+  \link{https://github.com/igorsiata}{github.com/igorsiata} \textbullet\
+  \link{https://igorsiata.github.io/me/}{igorsiata.github.io/me}}
+
+% ---------- Podsumowanie ----------
+Hardware verification engineer (Working Student) at Nokia, verifying RAN Layer~1 IP in
+SystemVerilog and UVM. M.Sc.\ student in Automatics and Robotics at AGH with hands-on
+experience in FPGA design on AMD and Intel platforms (Vivado, Quartus).
+
+% ---------- Doświadczenie ----------
+\section{Experience}
+\entry{Nokia}{Jul 2025 -- present}{Working Student, Hardware Verification (FPGA)
+       \textit{(Jul -- Sep 2025: Intern)}}{Krak\'ow}
+\begin{itemize}
+  \item Verification of RAN Layer 1 IP blocks for FPGA in
+        SystemVerilog and UVM (Synopsys VCS, Verdi).
+  \item Developed UVM scoreboards and C reference models integrated into the
+        SystemVerilog testbench via DPI-C.
+  \item Wrote tests and drove \textbf{functional and code coverage closure}.
+  \item Python scripting to support the verification flow.
+\end{itemize}
+
+% ---------- Projekty ----------
+\section{Projects}
+
+\project{Hand Centroid Detection on FPGA -- coursework}{Verilog, Vivado, Kria KV260}{2025}{}
+\begin{itemize}
+  \item Real-time processing of a live camera stream in hardware: HSV color-space thresholding
+        to segment the hand and computation of its center of mass.
+\end{itemize}
+
+\project{Single-Cycle RISC Processor on FPGA -- coursework}{Verilog, C, Vivado, Kria KV260}{2025}{}
+\begin{itemize}
+  \item Designed the datapath, ALU, register file and control unit of a simple single-cycle
+        RISC processor.
+  \item Wrote an assembler in C translating assembly into machine code for a subset of the ISA.
+\end{itemize}
+
+\project{FPGA \& DSP Workshops -- extracurricular, organized by Nokia at AGH}{Python, Quartus, Questa}{2025}{}
+\begin{itemize}
+  \item Two-semester workshop series beyond the university curriculum: digital signal processing in Python (modulation, FFT),
+        followed by FPGA design on an Intel board (Quartus, Questa) and hands-on digital
+        electronics -- logic gate circuits, NE555 timer, soldering.
+\end{itemize}
+
+\project{UR3 Chess Player -- B.Eng.\ thesis}{C++, ROS 2, MoveIt 2, Python, PyTorch, ESP32}{2025}
+        {https://github.com/igorsiata/ur3_chess_player}
+\begin{itemize}
+  \item Control system for a real UR3 cobot playing chess against a human: C++ ROS 2 motion
+        planning node (MoveIt 2) and CNN-based move detection (97--100\% accuracy).
+  \item ESP32 firmware for synchronized control of the servo gripper over Wi-Fi.
+\end{itemize}
+
+% ---------- Osiągnięcia ----------
+\section{Achievements}
+\begin{itemize}
+  \item \textbf{1st place} -- Remote Car Design Competition, Krak\'ow (Apr 2026): Vehicle Assist
+        System Challenge (VASC) -- driver fatigue detection system.
+  \item \textbf{2nd place} -- Simuthon, Krak\'ow (Dec 2025): robotics and automotive control
+        problems solved in MATLAB\slash Simulink.
+\end{itemize}
+
+% ---------- Edukacja ----------
+\section{Education}
+\entry{AGH University of Krakow}{Mar 2026 -- 2027 (expected)}
+      {M.Sc.\ in Automatics and Robotics -- Intelligent Control Systems}{Krak\'ow}
+\entry{AGH University of Krakow}{Oct 2022 -- Feb 2026}
+      {B.Eng.\ in Automatics and Robotics}{Krak\'ow}
+\begin{itemize}
+  \item Thesis: \textit{UR3 robot control system for human-robot interaction through a chess
+        game} (see Projects).
+\end{itemize}
+
+% ---------- Umiejętności ----------
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \textbf{Verification:}  & SystemVerilog, UVM, SVA (basic), DPI-C, C reference models, functional \& code coverage \\
+  \textbf{FPGA \& HDL:}   & Verilog, Synopsys VCS, Verdi, Questa, Vivado, Quartus \\
+  \textbf{Programming:}   & Python, C++, C \\
+  \textbf{Tools:}         & Linux, Git, CMake, Docker \\
+  \textbf{Languages:}     & Polish (native), English (C1) \\
+\end{tabularx}
+
+\gdpr
+\end{document}
